@@ -19,6 +19,15 @@ yay -S open-audioctl-driver-soundcore
 
 This pulls in `open-audioctl` automatically, installs the driver binary and `/usr/share/open-audioctl/drivers/soundcore.toml`, and makes it available to `open-audioctld` immediately.
 
+### Ubuntu / Debian (`.deb`)
+
+Download the `.deb` package for Ubuntu 24.04+ / Debian 13+ from [GitHub Releases](https://github.com/open-audioctl/driver-soundcore/releases/latest) (requires `open-audioctl`):
+
+```bash
+curl -fLO https://github.com/open-audioctl/driver-soundcore/releases/download/v1.0.0/open-audioctl-driver-soundcore_1.0.0-1_amd64.deb
+sudo apt install ./open-audioctl-driver-soundcore_1.0.0-1_amd64.deb
+```
+
 ### Building from source
 
 From this repository, with sibling `contract/` and `driver-common/` repositories, configure the local SDK and build on Linux. Install the development packages for D-Bus, libudev, and OpenSSL, plus `pkg-config`.
