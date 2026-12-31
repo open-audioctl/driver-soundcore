@@ -74,7 +74,7 @@
   "control.firmware_dongle_status.label": "Прошивка USB-C донгла",
   "control.firmware_dongle_status.value": "Недоступно: обновляется через наушники в режиме двойного подключения",
   "control.firmware_block_reason.label": "Техническая причина",
-  "control.firmware_block_reason.value": "Официальный APK Soundcore зашифрован ijiami, что препятствует проверке облачного API и протокола OTA для A3850.",
+  "control.firmware_block_reason.value": "Шифрование официального APK Soundcore (ijiami) мешает независимой проверке облачного API A3850 и протокола BESOTA.",
   "control.firmware_update.label": "Обновление прошивки",
   "control.firmware_update.button": "Обновление недоступно",
   "control.firmware_update.disabled_reason": "Обновление прошивки и запись настроек для Soundcore VR P10 недоступны",
