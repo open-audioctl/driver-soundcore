@@ -1,0 +1,15 @@
+schema_version = 1
+driver_id = "soundcore"
+contract_version = "1.0"
+exec = "/usr/lib/open-audioctl/drivers/open-audioctl-driver-soundcore"
+display_name = "Soundcore Audio Devices"
+requires_udev = false
+
+[[match]]
+transport = "usb_hid"
+vid = "0x291a"
+pids = ["0x385d"]
+
+[[match]]
+transport = "bluetooth"
+name_prefixes = ["soundcore VR P10", "Soundcore VR P10"]

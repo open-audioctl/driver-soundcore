@@ -1,0 +1,24 @@
+[package]
+name = "open-audioctl-soundcore"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+description = "OS-agnostic Soundcore audio device protocol and ATT-over-BR/EDR diagnostics library for open-audioctl"
+readme = "../README.md"
+keywords = ["audio", "earbuds", "bluetooth", "protocol"]
+categories = ["multimedia::audio", "hardware-support"]
+
+[lints]
+workspace = true
+
+[dependencies]
+open-audioctl-contract = { workspace = true }
+open-audioctl-transport = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+open-audioctl-transport = { workspace = true, features = ["test-util"] }
+tokio = { workspace = true }
