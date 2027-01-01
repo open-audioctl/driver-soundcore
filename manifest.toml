@@ -12,4 +12,4 @@ pids = ["0x385d"]
 
 [[match]]
 transport = "bluetooth"
-name_prefixes = ["soundcore VR P10", "Soundcore VR P10"]
+name_prefixes = ["soundcore VR P10", "VR P10"]

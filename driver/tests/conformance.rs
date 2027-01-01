@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use open_audioctl_conformance::verify_driver_conformance;
+use open_audioctl_conformance::{validate_manifest_toml, verify_driver_conformance};
 use open_audioctl_contract::{
     ActionInput, AssetProvider, AudioDeviceDriver, Confirmation, ContractErrorCode, ControlPayload,
     DeviceKind, DiscoveredDevice, DiscoveredTransport, EventSink, Locale, MatchedDevice, Snapshot,
@@ -197,11 +197,47 @@ async fn soundcore_driver_passes_strict_v1_conformance_with_dongle_only() {
 }
 
 #[test]
+fn bluetooth_probe_requires_a_connected_unblocked_device_with_an_exact_original_name() {
+    let driver = SoundcoreDriver::fixture(None).expect("driver");
+    let manifest = validate_manifest_toml(MANIFEST_TOML).expect("manifest");
+    for (name, alias, connected, blocked, expected) in [
+        ("VR P10", None, true, false, true),
+        ("sOuNdCoRe VR P10  ", None, true, false, true),
+        ("VR P100", Some("VR P10"), true, false, false),
+        ("soundcore VR P100", None, true, false, false),
+        ("soundcore VR P10 Dongle", None, true, false, false),
+        ("", Some("soundcore VR P10"), true, false, false),
+        ("VR P10", None, false, false, false),
+        ("VR P10", None, true, true, false),
+    ] {
+        let mut candidate = bt_candidate("11:22:33:44:55:66", connected);
+        if let DiscoveredTransport::Bluetooth {
+            name: original_name,
+            alias: device_alias,
+            blocked: device_blocked,
+            ..
+        } = &mut candidate.transport
+        {
+            *original_name = name.to_owned();
+            *device_alias = alias.map(str::to_owned);
+            *device_blocked = blocked;
+        }
+        if expected {
+            assert!(manifest.matches(&candidate), "prefilter rejected {name:?}");
+        }
+        assert_eq!(driver.probe(&candidate).is_some(), expected, "{name:?}");
+    }
+}
+
+#[test]
 fn probe_devices_binds_unambiguous_bt_and_dongle_but_keeps_ambiguous_separate() {
     let driver = SoundcoreDriver::fixture(None).expect("driver");
 
     // 1 BT + 1 physical USB dongle (2 HID interfaces) -> single logical binding.
-    let single_bt = bt_candidate("11:22:33:44:55:66", true);
+    let mut single_bt = bt_candidate("11:22:33:44:55:66", true);
+    if let DiscoveredTransport::Bluetooth { name, .. } = &mut single_bt.transport {
+        *name = "VR P10".to_owned();
+    }
     let dongle_if0 = usb_dongle_candidate("1-4", 0);
     let dongle_if3 = usb_dongle_candidate("1-4", 3);
     let bound = driver.probe_devices(&[single_bt.clone(), dongle_if0.clone(), dongle_if3.clone()]);

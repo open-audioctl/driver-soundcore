@@ -47,8 +47,8 @@ pub struct ModelSpec {
     pub usb_vid: u16,
     /// USB Product ID of the companion 2.4 GHz dongle.
     pub usb_pid: u16,
-    /// Case-insensitive Bluetooth name/alias prefixes identifying this model.
-    pub bt_name_prefixes: &'static [&'static str],
+    /// Exact Bluetooth advertised names identifying this model, compared case-insensitively.
+    pub bt_names: &'static [&'static str],
     /// Known transport identifiers exposed by this model.
     pub transports: &'static [&'static str],
     /// Diagnostic and read-only capabilities implemented for this model.
@@ -73,7 +73,7 @@ pub const VR_P10: ModelSpec = ModelSpec {
     asset_id: VR_P10_ASSET_ID,
     usb_vid: VR_P10_DONGLE_VID,
     usb_pid: VR_P10_DONGLE_PID,
-    bt_name_prefixes: &["soundcore vr p10", "vr p10"],
+    bt_names: &["soundcore VR P10", "VR P10"],
     transports: &["usb-audio", "usb-hid-readonly", "bluetooth-att-br-edr"],
     capabilities: &[
         "dongle-discovery",
@@ -97,18 +97,14 @@ pub fn matches_usb_dongle(vid: u16, pid: u16) -> Option<&'static ModelSpec> {
         .find(|spec| spec.usb_vid == vid && spec.usb_pid == pid)
 }
 
-/// Match a Bluetooth advertised name and optional `BlueZ` alias against known Soundcore models.
+/// Match an original Bluetooth advertised name against known Soundcore models.
 #[must_use]
-pub fn matches_bluetooth_name(name: &str, alias: Option<&str>) -> Option<&'static ModelSpec> {
-    let name_low = name.trim().to_ascii_lowercase();
-    let alias_low = alias.map(|raw| raw.trim().to_ascii_lowercase());
+pub fn matches_bluetooth_name(name: &str) -> Option<&'static ModelSpec> {
+    let name = name.trim();
     MODELS.iter().find(|spec| {
-        spec.bt_name_prefixes.iter().any(|prefix| {
-            name_low.starts_with(prefix)
-                || alias_low
-                    .as_deref()
-                    .is_some_and(|candidate_alias| candidate_alias.starts_with(prefix))
-        })
+        spec.bt_names
+            .iter()
+            .any(|known| name.eq_ignore_ascii_case(known))
     })
 }
 
@@ -117,9 +113,12 @@ pub fn matches_bluetooth_name(name: &str, alias: Option<&str>) -> Option<&'stati
 pub fn matches_candidate(candidate: &DiscoveredDevice) -> Option<&'static ModelSpec> {
     match &candidate.transport {
         DiscoveredTransport::UsbHid { vid, pid, .. } => matches_usb_dongle(*vid, *pid),
-        DiscoveredTransport::Bluetooth { name, alias, .. } => {
-            matches_bluetooth_name(name, alias.as_deref())
-        }
+        DiscoveredTransport::Bluetooth {
+            name,
+            connected: true,
+            blocked: false,
+            ..
+        } => matches_bluetooth_name(name),
         _ => None,
     }
 }

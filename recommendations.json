@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "models": [
+    {
+      "slug": "vr-p10",
+      "capabilities": [
+        "diagnostics"
+      ],
+      "rules": [
+        {
+          "match": 0,
+          "role": "dongle"
+        },
+        {
+          "match": 1,
+          "role": "headset",
+          "names": [
+            "soundcore VR P10",
+            "VR P10"
+          ],
+          "requireAudio": true
+        }
+      ]
+    }
+  ]
+}

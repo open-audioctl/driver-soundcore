@@ -206,11 +206,10 @@ fn vr_p10_dongle_and_bluetooth_matching() {
     assert!(matches_usb_dongle(VR_P10_DONGLE_VID, VR_P10_DONGLE_PID).is_some());
     assert!(matches_usb_dongle(0x1532, 0x0a61).is_none());
 
-    assert!(matches_bluetooth_name("soundcore VR P10", None).is_some());
-    assert!(matches_bluetooth_name("Soundcore VR P10", None).is_some());
-    assert!(matches_bluetooth_name("Unknown", Some("VR P10")).is_some());
-    assert!(matches_bluetooth_name("Soundcore Liberty 4", None).is_none());
-    assert!(matches_bluetooth_name("WH-1000XM6", None).is_none());
+    assert!(matches_bluetooth_name("soundcore VR P10").is_some());
+    assert!(matches_bluetooth_name("\tVR p10 ").is_some());
+    assert!(matches_bluetooth_name("Soundcore Liberty 4").is_none());
+    assert!(matches_bluetooth_name("WH-1000XM6").is_none());
 
     let usb_candidate = DiscoveredDevice {
         endpoint_id: "usb:291a:385d:1-4:if0".to_owned(),
