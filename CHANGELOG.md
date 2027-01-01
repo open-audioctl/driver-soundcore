@@ -3,6 +3,11 @@
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2027-01-01
+
+### Changed
+- Recognize the short VR P10 name, with exact model boundaries. Ignore user aliases and other generations.
+
 ## [1.1.2] - 2026-12-31
 
 ### Fixed

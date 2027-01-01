@@ -1274,7 +1274,7 @@ dependencies = [
 
 [[package]]
 name = "open-audioctl-driver-soundcore"
-version = "1.1.2"
+version = "1.2.0"
 dependencies = [
  "base64 0.23.1",
  "open-audioctl-conformance",
@@ -1290,7 +1290,7 @@ dependencies = [
 
 [[package]]
 name = "open-audioctl-soundcore"
-version = "1.1.2"
+version = "1.2.0"
 dependencies = [
  "open-audioctl-contract",
  "open-audioctl-transport",
